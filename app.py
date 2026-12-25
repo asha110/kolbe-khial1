@@ -116,6 +116,11 @@ def init_admin():
   a=getpass.getpass("گذرواژه مدیر جدید: ");b=getpass.getpass("تکرار گذرواژه: ")
   if a!=b or len(a)<12:raise SystemExit("گذرواژه‌ها باید برابر و حداقل ۱۲ نویسه باشند.")
   c.execute("INSERT INTO admins VALUES(?,?)",("admin",generate_password_hash(a)));print("حساب مدیر آماده شد.")
+initdb()
+_pw=os.environ.get("KOLBEH_ADMIN_PASSWORD")
+if _pw and len(_pw)>=12:
+ with db() as c:
+  if not c.execute("SELECT 1 FROM admins WHERE username='admin'").fetchone(): c.execute("INSERT INTO admins VALUES(?,?)",("admin",generate_password_hash(_pw)))
 if __name__=="__main__":
  if len(sys.argv)>1 and sys.argv[1]=="init-admin":init_admin()
  else:initdb();app.run(host="127.0.0.1",port=5000,debug=False)
