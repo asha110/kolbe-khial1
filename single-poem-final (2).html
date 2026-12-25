@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کلبه‌ای از جنس خیال | شعر کامل</title>
+    <link rel="stylesheet" href="/static/widget.css">
+    <style>
+        :root {
+            --bg-page: #f6f2ea;
+            --paper: #ffffff;
+            --paper-soft: #fbf9f5;
+            --ink: #2b231d;
+            --ink-muted: #6e645a;
+            --accent: #3d5a45;
+            --accent-hover: #2e4434;
+            --wood-tone: #a86539;
+            --border: #e0d7c9;
+            --border-light: #ece5d9;
+            --header-bg: #fdfbf7;
+            --footer-bg: #221c17;
+            --footer-text: #e7dfd5;
+            --card-shadow: 0 10px 30px rgba(43, 35, 29, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        html[data-theme="dark"] {
+            --bg-page: #191e1a;
+            --paper: #222923;
+            --paper-soft: #273029;
+            --ink: #eae6dd;
+            --ink-muted: #a7a297;
+            --accent: #78a280;
+            --accent-hover: #92b899;
+            --wood-tone: #d98f5a;
+            --border: #353f37;
+            --border-light: #3f4b41;
+            --header-bg: #1e241f;
+            --footer-bg: #121613;
+            --footer-text: #cbc4b7;
+            --card-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--ink);
+            line-height: 1.9;
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(900px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        /* ------------------ هدر و ناوبری ------------------ */
+        .site-header {
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .header-inner {
+            min-height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(61, 90, 69, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .theme-toggle-btn {
+            background: var(--paper-soft);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ------------------ ویجت زمان و تاریخ ------------------ */
+        .live-bar {
+            background-color: var(--paper-soft);
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            padding: 6px 0;
+            text-align: center;
+        }
+
+        .live-bar span {
+            margin: 0 10px;
+        }
+
+        /* ------------------ دکمه شاخص بازگشت ------------------ */
+        .action-bar {
+            margin: 28px 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(61, 90, 69, 0.25);
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(61, 90, 69, 0.35);
+        }
+
+        /* ------------------ کارت شعر کامل ------------------ */
+        .main-content {
+            flex: 1;
+            margin-bottom: 50px;
+        }
+
+        .full-poem-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 36px 30px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+
+        .poem-header {
+            text-align: center;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 18px;
+        }
+
+        .poem-title {
+            font-size: 1.6rem;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .poem-meta {
+            font-size: 0.85rem;
+            color: var(--wood-tone);
+            background: var(--paper-soft);
+            padding: 4px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            display: inline-block;
+        }
+
+        .full-poem-body {
+            font-size: 1.25rem;
+            line-height: 2.7;
+            white-space: pre-line;
+            text-align: center;
+            color: var(--ink);
+            margin: 24px 0;
+            font-family: 'B Nazanin', Tahoma, sans-serif;
+        }
+
+        .poem-footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border-light);
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ------------------ پاورقی ------------------ */
+        .site-footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 32px 0 24px;
+            border-top: 3px solid var(--wood-tone);
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .footer-quote {
+            font-size: 1rem;
+            color: #ffffff;
+            font-style: italic;
+        }
+
+        .footer-credits {
+            font-size: 0.88rem;
+            color: var(--footer-text);
+            opacity: 0.85;
+        }
+    </style>
+
+<style>
+.couplet-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    width: 100%;
+}
+.m-right {
+    flex: 1;
+    text-align: right;
+    padding-left: 15px;
+}
+.m-left {
+    flex: 1;
+    text-align: left;
+    padding-right: 15px;
+}
+@media (max-width: 600px) {
+    .couplet-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    .m-left {
+        text-align: right;
+        padding-right: 20px;
+        padding-left: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+    <!-- نوار زنده تاریخ و ساعت -->
+    <div class="live-bar">
+        <div class="container">
+            <span>📅 امروز: <strong id="live-date">در حال دریافت...</strong></span>
+            |
+            <span>⏰ ساعت: <strong id="live-clock">۰۰:۰۰:۰۰</strong></span>
+        </div>
+    </div>
+
+    <!-- سربرگ -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand-area">
+                <div class="logo-mark">🌿</div>
+                <div class="brand-text">
+                    <h1>کلبه‌ای از جنس خیال</h1>
+                    <span>صفحه نمایش شعر کامل</span>
+                </div>
+            </div>
+
+            <div class="header-tools">
+                <button class="theme-toggle-btn" id="theme-btn" aria-label="تغییر تم">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">حالت زیتونی (شب)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوای اصلی -->
+    <main class="container main-content">
+        <!-- نوار دکمه بازگشت در بالای شعر -->
+        <div class="action-bar">
+            <a href="poem.html" class="back-btn" id="back-link">
+                <span>← بازگشت به شعرهای من</span>
+            </a>
+        </div>
+
+        <!-- کارت شعر کامل -->
+        <article class="full-poem-card">
+            <div class="poem-header">
+                <h2 class="poem-title" id="display-title">بارگذاری شعر...</h2>
+                <span class="poem-meta" id="display-meta">...</span>
+            </div>
+
+            <div class="full-poem-body" id="display-body">
+                در حال فراخوانی ابیات از دفتر شعر...
+            </div>
+
+            <div id="voices-mount"></div>
+            <div class="poem-footer">
+                <span id="display-type">قالب: ...</span>
+                <span id="display-author">شاعر: علی</span>
+            </div>
+        </article>
+    </main>
+
+    <!-- فوتر -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-quote">«در خلوت روشن خیال، واژه‌ها حقیقتِ جان را بازمی‌گویند...»</p>
+            <p class="footer-credits">
+                طراحی و کدنویسی وب‌سایت: <strong>علی غلامی</strong> | پروژه پایان‌ترم طراحی وب ۱۴۰۵
+            </p>
+        </div>
+    </footer>
+
+    <!-- منطق جاوااسکریپت و بانک شعرها -->
+    <script>
+        // ۱. ساعت و تاریخ شمسی زنده
+        function updateLiveClock() {
+            const now = new Date();
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('live-date').textContent = new Intl.DateTimeFormat('fa-IR', dateOptions).format(now);
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            document.getElementById('live-clock').textContent = new Intl.DateTimeFormat('fa-IR', timeOptions).format(now);
+        }
+        setInterval(updateLiveClock, 1000);
+        updateLiveClock();
+
+        // ۲. هماهنگی کامل تم با صفحه اصلی (استفاده از همان کلید ali_poetry_theme)
+        const themeBtn = document.getElementById('theme-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const rootHtml = document.documentElement;
+
+        const savedTheme = localStorage.getItem('ali_poetry_theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = rootHtml.getAttribute('data-theme');
+            const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+            applyTheme(nextTheme);
+            localStorage.setItem('ali_poetry_theme', nextTheme);
+        });
+
+        function applyTheme(theme) {
+            rootHtml.setAttribute('data-theme', theme);
+            if (theme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'حالت چوب و پاییز (روز)';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'حالت زیتونی (شب)';
+            }
+        }
+
+        // ۳. پایگاه داده اشعار (می‌توانی تمام ۵۰ شعر را راحت به همین شیء اضافه کنی)
+       const poemsDatabase = {
+    "poem-1": {
+        title: "ترک شیرازی",
+        meta: "پاسخی به شاعران کهن",
+        type: "قالب: غزل / قطعه مناظره",
+        author: "آشا",
+        body: `اگر ان ترک شیرازی به دست آرد دل مارا
+کنم پیشگش به درگاهش ، هرآنچه کرد تقاضا را
+
+کسی که چیز می بخشد به خواست یار می بخشد
+شاید آن ترک شیرازی نخواهد  این هدایارا
+
+الا ای شاعران پیش، و یا آنها که می آئید
+چرا پایان ندیم اینک به این بیهوده دعوا را
+
+نه چون حافظ ببخشم خاک، نه چون صائب برای خاک
+نمی بخشم مثال غیر، هر آنچه می رود افلاک`
+    },
+    "poem-2": {
+        title: "چون تو نیستی",
+        meta: "در رثای سیاوش قمیشی  (دارای رمز حروف)",
+        type: "قالب: غزل موشّح",
+        author: "آشا",
+        layout: 'couplet', // 👈 کلمه جادویی اول: این باعث می‌شود مصرع‌ها روبه‌روی هم (دوستونی) بیایند
+
+        body:
+ `سیه شد روزگارم چون تو نیستی
+قرار بر دل ندارم چون تو نیستی
+یک دم بهر تو من دیوانه خوانند
+من این را دوست دارم چون تو نیستی
+اگر جویند فالم بهر اقبال
+یقین دارم ندارم چون تو نیستی
+وزین پس جای تسبیح در فراغت
+شراب کهنه دارم چون تو نیستی
+شبا تا صبح من خیره به راهت 
+یه عمر چشم انتظارم چون تو نیستی
+عجیب است جای شانه کنج دیوار
+سرم را می گذارم چون تو نیستی
+زبانم نام تو هر دم برارد
+اسیر شام تارم چون تو نیستی
+یکایک اشکهایم می چکد باز ...
+لبم رو می فشارم چون تو نیستی
+ز بس چِلّه‌نشینی پیشه کردم
+اذان گوی منارم چون تو نیستی
+در این خلوتگهِ رندانه‌ی عشق
+رها شد اعتبارم چون تو نیستی
+وزید این بادِ پاییز و از این غم 
+خزان شد نوبهارم چون تو نیستی
+سیاوش جان تو سبز و برقراری
+ولی من شوره زارم چون تو نیستی
+توان و طاقت ماندن ندارم 
+از اینجا در فرارم چون تو نیستی
+تمامیِ سپیدی‌های دنیا
+نشسته رویِ تارم چون تو نیستی
+درونِ سینه‌ام بغضی نشسته 
+نبارد ابرِ زارم چون تو نیستی
+امان از دستِ دنیایی که آورد
+دمار از روزگارم چون تو نیستی
+روان شد غم درونِ سینه‌ام باز
+هوای گریه دارم چون تو نیستی
+یقین دارم پس از تو ناله خیزد 
+همیشه سیمِ تارم چون تو نیستی
+مرا عالم به نامِ تو شناسند
+از این رو ماندگارم چون تو نیستی`
+    },
+    "poem-3": {
+        title: "جالب نیست؟",
+        meta: "۲۰ مرداد - دارای ساختار رمزی",
+        type: "قالب: شعر رمزی / روایی",
+        author: "آشا",
+        body: `از کنار عمر خود می‌گذرم، جالب نیست؟
+خسته اما، پرغرور از این عبور، جالب نیست؟
+
+هفته تا آدینه‌اش رخ به من و ما بدهد
+بدوانم عمر با سرعت نور، جالب نیست؟ 
+
+درد و دندان چون شوند لیلی و مجنون زمان
+سفره‌ام خالی شود از بزم و سور، جالب نیست؟
+
+در فضای ظلمت و تاریک هر یک رشته تار
+هجمه ی برفی نشیند چون بلور، جالب نیست؟ 
+
+برف چون بارد به روی تار تار تار من
+می‌زنند آوای گور از راه دور، جالب نیست؟
+
+هر صدا از بند بند این بدن خارج شود
+چون سن از پنجاه می‌یابد عبور، جالب نیست؟
+
+با زبان طنز نیز تلخ است این بیت گزاف
+می‌برد از فکر، آن گرما و شور، جالب نیست؟
+
+با همه گفتیم چون می‌گذرد نیست غمی
+غم اصلیِ دلم بود، همان بند عبور، جالب نیست؟
+
+بوده ام عمری من آشا بهر این تنگ دلان 
+گرچه در دل گشت امیدم ز سر حد وفور جالب نیست؟
+
+نسخه پیچیدی و نیک گفتی تو با جمعی کثیر
+پادکستی سبز را بشنو در این پاییز بور، جالب نیست؟`
+    },
+    "poem-4": {
+        title: "پشت به خیابان",
+        meta: "یادبود ۱۸ و ۱۹ دی",
+        type: "قالب: چهارپاره‌ی محاوره‌ای / ترانه‌ی روایی",
+        author: "آشا",
+        body: `من هم دلم می‌خواست مثه تو حرفمو داد بزنم
+تو بغضِ ازدحامِ شهر، دردهامو فریاد بزنم
+
+من هم می‌خواستم که سپر شه مثه تو سینه‌ی من
+بشکنه قفلِ این قفس، طعنه به صیاد بزنم
+
+منم دلم می‌خواست بابام، مثه سپهر صدام کنه
+درست مثه بابای اون، پیر بشه و نگام کنه
+
+مشت کنه دستاش رو برام، اسمم رو فریاد بزنه
+وداعِ آخرش رو با سردیِ تو چشام کنه
+
+شنیده بودم که وطن، مریض و بیمار شده
+خونی نمونده تو رگش، پژمرده و زار شده
+
+من هم می‌خواستم که بدم خونم رو به قلبِ وطن
+خونی که ریخته رو تنش، پیرهنش لکه‌دار شده
+
+دلم می‌خواست که دی پُر از سفیدیِ برف بشه
+رو زبونا زمزمه‌ی «غصه دیگه رفت» بشه
+
+دلم می‌خواست چشام نبینه رنگِ سُرخُ روی دی
+نه اینکه قطره قطره خون، برای دی صرف بشه…
+
+دلم می‌خواست که نوزدهِ دی، کنارِ شما باشم
+خوابیده به خاکِ وطن، میونِ لاله‌ها باشم
+
+دلم می‌خواست هجدهِ دی، حک بشه رو مزارِ من
+من هم یه نقطه از هزاران جانِ بی‌گناه باشم
+
+ولی پاهام پایِ سپهرای خودم موند تو خونه
+پشت به خیابونی که تا همیشه غرقِ بارونه
+
+من موندم و حسرت و آه، من موندم و بغض و سکوت
+تو رفتی، اما نامت تا همیشه جاوید می‌مونه…`
+    },
+    "poem-5": {
+        title: "مادر",
+        meta: "تقدیم به مادر آسمانی ام",
+        type: "قالب: ترانه محاوره‌ای",
+        author: "علی غلامی (آشا)",
+        body: `ای که می‌گن بهشت زیر پاهاته
+یه دنیا مبهوتِ اون غمِ نگاته
+ای که می‌گن فرشته‌ی زمینی
+چشم تو جای تموم غصه‌هاته
+
+قلبی که خدا برات گذاشت تو سینه
+هیچ‌موقع راه نمی‌ده به بخل و کینه
+پر مهر و نوره اون قلب خدایی
+آره، علتِ غمِ چشات همینه
+
+وای چقدر خوبه که بارون داره چشمات
+می‌ریزه روی زمین یه‌وقتا غم‌هات
+اون چشات بدون غم خیلی عزیزه
+آخ که وقتی خنده می‌شینه رو لبهات
+
+ای پناهِ گریه‌های بچه‌گونه
+مرهمِ بغضِ منی تو هر بهونه
+تو جوون بمون، من جای تو پیر شم
+چی می‌شه عوض بشه چرخ زمونه
+
+وای که چه اسمِ غریبی داری مادر
+چه معمای عجیبی داری مادر
+هیچ‌موقع قسم به جونِ تو نخوردم
+تا ابد دوست دارم، به جونِ مادر…`
+    },
+    "poem-6": {
+        title: "عمر هم می گذرد",
+        meta: "در شتاب ثانیه ها",
+        type: "قالب: شعر نو",
+        author: "",
+        body: `مادرم همچون شمع،
+
+پدرم همچون باد…
+
+چه سفر زود رسید!
+
+و غم تنهایی،
+
+که چه بی‌پایان است،
+
+و من ایستاده به راه،
+
+در خیالم که چرا،
+
+ عمرمان در گذر است…
+
+عکسی افتاده در آیینه به جا،
+
+موی سر، تار سپید،
+
+چشم‌ها خسته و تار،
+
+شور و تلخ است نمِ گریه‌ی زار…
+
+خواب و رویا که نبود!
+
+خطِ افتاده به پیشانیِ من،
+
+فکرِ دیروز که با حسرت رفت،
+
+فکرِ فردا که چه بی‌حاصل بود!
+
+باز هم می‌گذرد عمرِ دراز…
+
+گرچه اندوه مهمان من است،
+
+لیک می‌دانم غم، چون شتابان برود؛
+
+بعدِ هر روشنی و جلوه‌ی نور،
+
+ظلمت آید به سراغ؛
+
+غم ندارم که جهان می‌گذرد…
+
+همه‌اش را به تماشا بنشین،
+
+که در این چرخشِ ایامِ کهن،
+
+عمر هم می‌گذرد…`
+    },
+    "poem-7": {
+        title: "دلگیر از خودم",
+        meta: "به وقت دلتنگی",
+        type: "قالب: چهارپاره‌ی محاوره‌ای با حال‌وهوای ترانه",
+        author: "آشا",
+        body: `گاهی از غصه لبریز میشه قلبم
+
+چشام از عکس توی آینه سیره
+
+نمی‌دونم چه دردیه خدایا
+
+یه وقتا دلم از خودم می‌گیره
+
+گاهی بارون که می‌باره از ابرا
+
+به دنبال پناه و چتر می‌رم
+
+منی که عاشق بارون بودم
+
+هم از بارون هم از عاشقی سیرم
+
+گاهی می‌خندم از بس درد دارم
+
+نمی‌گریم، غرور مرد دارم
+
+گاهی پشت همان لبخند تلخم
+
+دلی غمگین و با خود قهر دارم
+
+این احساس وقتی اومد که تو رفتی
+
+تو رفتی و دلم بی‌بال و پر شد
+
+تو رفتی شونه‌های خونه لرزید
+
+جهانم خالی از هر همسفر شد
+
+رفیقم توی تنهایی فقط بغض
+
+شریکم گریه‌های بی‌اثر شد
+
+شکستم روبروی آینه از درد
+
+برام این عاشقی یک دردسر شد
+
+گذشتی از من و از خاطراتم
+
+شبم تاریک و چشمم خیس و تر شد
+
+تو رفتی بی‌خبر، این دل‌شکستن
+
+تقاصِ آن امیدِ بی‌ثمر شد
+`
+},
+'poem-8': {
+    title: 'از نگاه شهر بیزارم',
+    meta: 'قالب: موشّح / کلاسیک',
+    type: 'غزل / موشّح',
+    author: 'علی غلامی (آشا)',
+    layout: 'couplet', // 👈 کلمه جادویی اول: این باعث می‌شود مصرع‌ها روبه‌روی هم (دوستونی) بیایند
+    body: `از نگاه شهر بیزارم...
+(مصرع دوم اینجا می‌آید)
+...` // 👈 کلمه جادویی دوم: متن شعر که با بک‌تیک (`) باز و بسته می‌شود
+}
+};
+
+
+
+        
+
+        // ۴. خواندن آی‌دی شعر از آدرس صفحه (?id=poem-1)
+        const urlParams = new URLSearchParams(window.location.search);
+        const poemId = urlParams.get('id') || 'poem-1';
+
+        // دکمه بازگشت مستقیم به موقعیت همان شعر برمی‌گردد
+        document.getElementById('back-link').href = `poem.html#${poemId}`;
+
+        if (poemsDatabase[poemId]) {
+            const data = poemsDatabase[poemId];
+            document.title = `کلبه‌ای از جنس خیال | ${data.title}`;
+            document.getElementById('display-title').textContent = data.title;
+            document.getElementById('display-meta').textContent = data.meta;
+            document.getElementById('display-type').textContent = data.type;
+            document.getElementById('display-author').textContent = data.author;
+            renderPoemBody(document.getElementById('display-body'), data.body, data.layout);
+        } else {
+            document.getElementById('display-title').textContent = "شعر پیدا نشد!";
+            document.getElementById('display-meta').textContent = "نامعتبر";
+            document.getElementById('display-body').textContent = "متأسفانه شعر مورد نظر در دفتر ثبت نشده یا شناسه آن اشتباه است.";
+        }
+    
+        function renderPoemBody(element, bodyText, layout) {
+            element.textContent = ''; // Clear existing content
+            
+            // Determine if we should render in couplet (side-by-side) mode
+            const isCoupletLayout = (layout === 'couplet');
+            const hasAsterisks = bodyText.includes('**');
+            
+            if (isCoupletLayout || hasAsterisks) {
+                const lines = bodyText.split('\n').filter(line => line.trim() !== '');
+                
+                if (hasAsterisks) {
+                    // --- Mode A: lines use ** as separator ---
+                    lines.forEach(line => {
+                        if (line.includes('**')) {
+                            const parts = line.split('**').map(p => p.trim());
+                            if (parts.length >= 2) {
+                                const row = document.createElement('div');
+                                row.className = 'couplet-row';
+                                const rightDiv = document.createElement('div');
+                                rightDiv.className = 'm-right';
+                                rightDiv.textContent = parts[0];
+                                const leftDiv = document.createElement('div');
+                                leftDiv.className = 'm-left';
+                                leftDiv.textContent = parts.slice(1).join(' **');
+                                row.appendChild(rightDiv);
+                                row.appendChild(leftDiv);
+                                element.appendChild(row);
+                            } else {
+                                const p = document.createElement('p');
+                                p.textContent = line;
+                                element.appendChild(p);
+                            }
+                        } else {
+                            const p = document.createElement('p');
+                            p.textContent = line;
+                            element.appendChild(p);
+                        }
+                    });
+                } else {
+                    // --- Mode B: alternating lines (no **) ---
+                    // Pair consecutive lines: odd-indexed = right, even-indexed = left (RTL couplets)
+                    for (let i = 0; i < lines.length; i += 2) {
+                        const row = document.createElement('div');
+                        row.className = 'couplet-row';
+                        
+                        const rightDiv = document.createElement('div');
+                        rightDiv.className = 'm-right';
+                        rightDiv.textContent = lines[i].trim();
+                        
+                        const leftDiv = document.createElement('div');
+                        leftDiv.className = 'm-left';
+                        // If odd line exists, use it; otherwise leave empty
+                        leftDiv.textContent = (i + 1 < lines.length) ? lines[i + 1].trim() : '';
+                        
+                        row.appendChild(rightDiv);
+                        row.appendChild(leftDiv);
+                        element.appendChild(row);
+                    }
+                }
+            } else {
+                // Fallback for normal (non-couplet) poems — preserve line breaks
+                const lines = bodyText.split('\n').filter(line => line.trim() !== '');
+                lines.forEach(line => {
+                    const p = document.createElement('p');
+                    p.textContent = line;
+                    element.appendChild(p);
+                });
+            }
+        }
+</script>
+<script>
+        document.getElementById('voices-mount').dataset.poemId = new URLSearchParams(location.search).get('id') || 'poem-1';
+        const s=document.createElement('script'); s.src='/static/widget.js'; document.body.appendChild(s);
+    </script>
+</body>
+</html>
