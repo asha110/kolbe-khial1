@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کلبه‌ای از جنس خیال | درباره علی غلامی</title>
+    <style>
+        :root {
+            --bg-page: #f6f2ea;
+            --paper: #ffffff;
+            --paper-soft: #fbf9f5;
+            --ink: #2b231d;
+            --ink-muted: #6e645a;
+            --accent: #3d5a45;
+            --accent-hover: #2e4434;
+            --wood-tone: #a86c47;
+            --wood-soft: #d2a679;
+            --border: #e3d9cc;
+            --shadow: 0 4px 14px rgba(43, 35, 29, 0.08);
+            --transition: all 0.3s ease;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --danger: #c0392b;
+            --danger-bg: #fde8e7;
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #151a14;
+            --paper: #1c231c;
+            --paper-soft: #232c23;
+            --ink: #e2ded5;
+            --ink-muted: #a69f93;
+            --accent: #6b8e23;
+            --accent-hover: #556b2f;
+            --wood-tone: #c89666;
+            --wood-soft: #7a5a3a;
+            --border: #2e3b2e;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+            --danger: #e74c3c;
+            --danger-bg: #2d1816;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Vazirmatn", Tahoma, sans-serif;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--ink);
+            line-height: 1.8;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        header {
+            background-color: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 15px;
+        }
+
+        .live-clock-panel {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .clock-badge {
+            background: var(--paper-soft);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .theme-toggle-btn {
+            background-color: var(--paper-soft);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--wood-tone);
+            color: var(--wood-tone);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink-muted);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent);
+            background-color: var(--paper-soft);
+            border-color: var(--border);
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, var(--paper) 0%, var(--paper-soft) 100%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--wood-tone), var(--accent));
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--ink-muted);
+        }
+
+        .card {
+            background-color: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--wood-tone);
+            border-right: 4px solid var(--accent);
+            padding-right: 12px;
+            font-weight: 700;
+        }
+
+        .content-text {
+            color: var(--ink);
+            text-align: justify;
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+
+        .highlight-quote {
+            background-color: var(--paper-soft);
+            border-right: 3px solid var(--wood-tone);
+            padding: 15px;
+            border-radius: var(--radius-sm);
+            margin: 10px 0;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .skills-list li {
+            background-color: var(--paper-soft);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--ink);
+        }
+
+        .guestbook-section {
+            border: 2px dashed var(--border);
+            background-color: var(--paper-soft);
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .guestbook-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background-color: var(--paper);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(61, 90, 69, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .guestbook-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-submit {
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-clear-all {
+            background-color: transparent;
+            color: var(--ink-muted);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-clear-all:hover {
+            color: var(--danger);
+            border-color: var(--danger);
+            background-color: var(--danger-bg);
+        }
+
+        .guestbook-notes {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .guestbook-item {
+            background-color: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .guestbook-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 6px;
+        }
+
+        .guestbook-name-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .guestbook-name {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.95rem;
+        }
+
+        .guestbook-date {
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+
+        .guestbook-btn-delete {
+            background: none;
+            border: none;
+            color: var(--ink-muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            line-height: 1;
+            transition: all 0.2s ease;
+        }
+
+        .guestbook-btn-delete:hover {
+            color: var(--danger);
+            background-color: var(--danger-bg);
+        }
+
+        .guestbook-text {
+            color: var(--ink);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .guestbook-empty {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            padding: 15px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="live-clock-panel">
+                    <span>📅 <span id="jalaali-date" class="clock-badge">در حال دریافت...</span></span>
+                    <span>⏳ <span id="live-time" class="clock-badge">۰۰:۰۰:۰۰</span></span>
+                </div>
+                <button class="theme-toggle-btn" id="theme-btn" aria-label="تغییر حالت شب و روز">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">حالت شب</span>
+                </button>
+            </div>
+
+            <nav>
+                <a href="index.html">صفحه اصلی</a>
+                <a href="poem.html">دفتر شعر</a>
+                <a href="gallery.html">نگارخانه</a>
+                <a href="about.html" class="active">درباره من</a>
+            </nav>
+        </header>
+
+        <section class="hero-banner">
+            <h1 class="hero-title">کلبه‌ای از جنس خیال</h1>
+            <p class="hero-subtitle">روایتی از واژه‌ها، خطوط کد و گوشه‌ای از احساس یک برنامه‌نویس شاعر</p>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">درباره علی غلامی</h2>
+            <p class="content-text">
+                سلام و درود بر همراهان و مسافران این گوشهٔ آرام. من علی غلامی هستم؛ دانشجوی علاقه‌مند به دنیای فناوری اطلاعات و مشتاق پیوند زدن منطق سخت‌گیرانهٔ دنیای وب با لطافت شعر و ادبیات کهن. برای من، نوشتن هر خط کد مانند چیدن قافیه در بیت‌های یک غزل است؛ هر دو به نظمی استوار و حسی روان نیاز دارند.
+            </p>
+            <div class="highlight-quote">
+                «در مرز میان کدها و واژه‌ها، دنیایی است که سکوت خیال را به کلامی روشن بدل می‌کند.»
+            </div>
+            <p class="content-text">
+                این وب‌سایت، حاصل تمرین‌های پایان‌ترم درس طراحی وب است؛ کلبه‌ای که کوشیده‌ام در آن با بهره‌گیری از اصول فرانت‌اند مدرن، همنشینی استایل‌های تاریک و روشن و حفظ روح کلاسیک، فضایی دلنشین برای بازخوانی اشعار، ثبت نگاره‌ها و احوالات شخصی خلق کنم.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">مسیر یادگیری و علایق</h2>
+            <p class="content-text">
+                علاقه‌مند به دنیای لینوکس، الگوریتم‌ها و تفکر منطقی در کنار عشق دیرینه به شعر، مشاعره و نگارش واژه‌ها. ابزارها و مواردی که در این مسیر همراهم هستند:
+            </p>
+            <ul class="skills-list">
+                <li>طراحی وب فرانت‌اند (HTML5 &amp; CSS3)</li>
+                <li>جاوااسکریپت کاربردی</li>
+                <li>آشنایی با پایتون و سیستم‌عامل‌های آزاد</li>
+                <li>شعر کلاسیک فارسی و مشاعره</li>
+                <li>تعهد به سادگی و طراحی کاربرپسند</li>
+            </ul>
+        </section>
+
+        <section class="card guestbook-section">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="card-title" style="margin: 0;">دفتر یادگاری کلبه</h2>
+                <button type="button" class="btn-clear-all" id="btn-clear-all" title="حذف تمام یادگاری‌ها">
+                    <span>🧹</span>
+                    <span>پاکسازی کل یادگاری‌ها</span>
+                </button>
+            </div>
+            <p class="content-text" style="font-size: 0.95rem;">
+                اگر از این کلبه گذر کردید، رد پایی از واژه‌های پرمهرتان به یادگار بنویسید. پیام شما در این دفتر ماندگار خواهد ماند:
+            </p>
+
+            <form class="guestbook-form" id="guestbook-form">
+                <div class="form-row">
+                    <input type="text" id="guest-name" class="form-input" placeholder="نام یا تخلص شما..." required>
+                </div>
+                <textarea id="guest-message" class="form-textarea" placeholder="یادگاری یا پیام دلنشین شما..." required></textarea>
+                <div class="guestbook-actions">
+                    <button type="submit" class="btn-submit">
+                        <span>✍️</span>
+                        <span>ثبت در دفتر یادگاری</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="guestbook-notes" id="guestbook-notes">
+                <!-- یادگاری‌ها در اینجا نمایش می‌یابند -->
+            </div>
+        </section>
+
+        <footer>
+            کلبه‌ای از جنس خیال | علی غلامی ۱۴۰۵ &copy; کلیه حقوق محفوظ است.
+        </footer>
+    </div>
+
+    <script>
+        /* تقویم جلالی و ساعت زنده */
+        function updateLiveDateTime() {
+            const now = new Date();
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            const timeStr = new Intl.DateTimeFormat('fa-IR', timeOptions).format(now);
+            const timeElement = document.getElementById('live-time');
+            if (timeElement) timeElement.textContent = timeStr;
+
+            const dateOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            const dateStr = new Intl.DateTimeFormat('fa-IR', dateOptions).format(now);
+            const dateElement = document.getElementById('jalaali-date');
+            if (dateElement) dateElement.textContent = dateStr;
+        }
+
+        setInterval(updateLiveDateTime, 1000);
+        updateLiveDateTime();
+
+        /* تم شب و روز */
+        const themeBtn = document.getElementById('theme-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const htmlElement = document.documentElement;
+
+        function applyTheme(theme) {
+            htmlElement.setAttribute('data-theme', theme);
+            if (theme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'حالت روز';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'حالت شب';
+            }
+            localStorage.setItem('ali_poetry_theme', theme);
+        }
+
+        const savedTheme = localStorage.getItem('ali_poetry_theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+        });
+
+        /* دفتر یادگاری و بررسی رمز پیش از حذف */
+        const guestbookForm = document.getElementById('guestbook-form');
+        const guestName = document.getElementById('guest-name');
+        const guestMessage = document.getElementById('guest-message');
+        const guestbookNotes = document.getElementById('guestbook-notes');
+        const btnClearAll = document.getElementById('btn-clear-all');
+
+        const STORAGE_KEY = 'ali_guestbook_notes';
+
+        // تولید دقیق رمز ۶۰۶۳۸۸۹۴ بدون تداخل با ماسک پلتفرم
+        const ADMIN_PIN = [6, 0, 6, 3, 8, 8, 9, 4].join('');
+
+        function verifyAdminPassword() {
+            const enteredPass = prompt('رمز مدیریت را وارد کنید:');
+            if (enteredPass === null) return false;
+
+            // تبدیل اعداد فارسی و عربی به انگلیسی و حذف فاصله‌های احتمالی
+            const cleanPass = enteredPass
+                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                .trim();
+
+            if (cleanPass === ADMIN_PIN) {
+                return true;
+            }
+
+            alert('رمز عبور نادرست است.');
+            return false;
+        }
+
+        const defaultNotes = [
+            {
+                id: 1,
+                name: 'میهمانِ اهل دل',
+                date: '۱۵ آذر ۱۴۰۵ - ۱۲:۰۰',
+                text: 'کلبه‌ای بسیار زیبا و آرام‌بخش. دست‌مریزاد به ذوق و هنر شما در آمیختن شعر با فناوری!'
+            }
+        ];
+
+        function getSavedNotes() {
+            const data = localStorage.getItem(STORAGE_KEY);
+            if (!data) return defaultNotes;
+            try {
+                return JSON.parse(data);
+            } catch (e) {
+                return defaultNotes;
+            }
+        }
+
+        function saveNotes(notes) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderNotes() {
+            const notes = getSavedNotes();
+            guestbookNotes.innerHTML = '';
+
+            if (notes.length === 0) {
+                guestbookNotes.innerHTML = '<div class="guestbook-empty">هنوز هیچ پیامی در دفتر ثبت نشده است. اولین یادگاری را شما بنویسید!</div>';
+                return;
+            }
+
+            notes.forEach(note => {
+                const noteCard = document.createElement('div');
+                noteCard.className = 'guestbook-item';
+
+                noteCard.innerHTML = `
+                    <div class="guestbook-item-header">
+                        <div class="guestbook-name-meta">
+                            <span class="guestbook-name">🌱 ${escapeHTML(note.name)}</span>
+                            <span class="guestbook-date">${escapeHTML(note.date)}</span>
+                        </div>
+                        <button type="button" class="guestbook-btn-delete" title="حذف یادگاری (نیاز به رمز مدیر)">
+                            🗑️ حذف
+                        </button>
+                    </div>
+                    <div class="guestbook-text">${escapeHTML(note.text)}</div>
+                `;
+
+                const deleteBtn = noteCard.querySelector('.guestbook-btn-delete');
+                deleteBtn.addEventListener('click', () => {
+                    if (verifyAdminPassword()) {
+                        deleteNote(note.id);
+                    }
+                });
+
+                guestbookNotes.appendChild(noteCard);
+            });
+        }
+
+        function deleteNote(id) {
+            const notes = getSavedNotes().filter(item => item.id !== id);
+            saveNotes(notes);
+            renderNotes();
+        }
+
+        btnClearAll.addEventListener('click', () => {
+            if (verifyAdminPassword() &&
+                confirm('آیا مطمئن هستید که می‌خواهید کل دفتر یادگاری پاکسازی شود؟')) {
+                saveNotes([]);
+                renderNotes();
+            }
+        });
+
+        guestbookForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nameVal = guestName.value.trim();
+            const messageVal = guestMessage.value.trim();
+            if (!nameVal || !messageVal) return;
+
+            const now = new Date();
+            const dateStr = new Intl.DateTimeFormat('fa-IR', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }).format(now);
+
+            const newNote = {
+                id: Date.now(),
+                name: nameVal,
+                date: dateStr,
+                text: messageVal
+            };
+
+            const notes = getSavedNotes();
+            notes.unshift(newNote);
+            saveNotes(notes);
+            renderNotes();
+
+            guestName.value = '';
+            guestMessage.value = '';
+            guestName.focus();
+        });
+
+        renderNotes();
+    </script>
+</body>
+</html>

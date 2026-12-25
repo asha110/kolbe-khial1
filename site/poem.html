@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کلبه‌ای از جنس خیال | دفتر شعر علی</title>
+    <style>
+        /* ============================================================
+           پالت اختصاصی: پاییز و چوب گرم (روز) + سبز زیتونی و کهن (شب)
+           طراحی اختصاصی برای پروژه علی غلامی
+        ============================================================ */
+        :root {
+            /* پالت روز: چوب، پاییز و کاغذ کاهی ملایم */
+            --bg-page: #f6f2ea;
+            --paper: #ffffff;
+            --paper-soft: #fbf9f5;
+            --ink: #2b231d;
+            --ink-muted: #6e645a;
+            --accent: #3d5a45;         /* سبز زیتونی شیک */
+            --accent-hover: #2e4434;
+            --wood-tone: #a86539;      /* نارنجی پاییزی و چوبی */
+            --border: #e0d7c9;
+            --border-light: #ece5d9;
+            --header-bg: #fdfbf7;
+            --footer-bg: #221c17;
+            --footer-text: #e7dfd5;
+            --card-shadow: 0 10px 30px rgba(43, 35, 29, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        html[data-theme="dark"] {
+            /* پالت شب: سبز زیتونی کهن تیره و سنگین */
+            --bg-page: #191e1a;
+            --paper: #222923;
+            --paper-soft: #273029;
+            --ink: #eae6dd;
+            --ink-muted: #a7a297;
+            --accent: #78a280;         /* سبز زیتونی روشن برای کنتراست شب */
+            --accent-hover: #92b899;
+            --wood-tone: #d98f5a;
+            --border: #353f37;
+            --border-light: #3f4b41;
+            --header-bg: #1e241f;
+            --footer-bg: #121613;
+            --footer-text: #cbc4b7;
+            --card-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--ink);
+            line-height: 1.9;
+            transition: var(--transition);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        /* ------------------ سربرگ و ناوبری ------------------ */
+        .site-header {
+            background-color: var(--header-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .header-inner {
+            min-height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(61, 90, 69, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--ink-muted);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] {
+            color: var(--accent);
+            background-color: var(--paper-soft);
+        }
+
+        .header-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle-btn {
+            background: var(--paper-soft);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            padding: 7px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--paper-soft);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* ------------------ ویجت زمان و تاریخ ------------------ */
+        .live-bar {
+            background-color: var(--paper-soft);
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            padding: 6px 0;
+            text-align: center;
+        }
+
+        .live-bar span {
+            margin: 0 10px;
+        }
+
+        /* ------------------ بخش معرفی (Hero) ------------------ */
+        .hero {
+            padding: 36px 0 20px;
+            text-align: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--paper-soft);
+            color: var(--wood-tone);
+            border: 1px solid var(--border);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.6rem, 3vw, 2.3rem);
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: var(--ink-muted);
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* ------------------ نوار ابزار (جستجو و اندازه متن) ------------------ */
+        .toolbar {
+            margin: 24px auto;
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--paper-soft);
+            color: var(--ink);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(61, 90, 69, 0.15);
+        }
+
+        .font-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--ink-muted);
+            font-size: 0.9rem;
+        }
+
+        .font-controls button {
+            background: var(--paper-soft);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .font-controls button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ------------------ چیدمان اصلی (گرید ۲ ستونه) ------------------ */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 290px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            margin-bottom: 50px;
+        }
+
+        /* ستون کناری (Sidebar) */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: sticky;
+            top: 90px;
+        }
+
+        .side-widget {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .side-widget h3 {
+            font-size: 1.05rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quick-links a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: var(--ink);
+            font-size: 0.92rem;
+            transition: var(--transition);
+        }
+
+        .quick-links a:hover {
+            background: var(--paper-soft);
+            color: var(--accent);
+            padding-right: 16px;
+        }
+
+        /* جعبه فال حافظ */
+        .fal-card {
+            background: linear-gradient(145deg, var(--paper), var(--paper-soft));
+            text-align: center;
+        }
+
+        .fal-text {
+            font-size: 0.92rem;
+            color: var(--ink-muted);
+            margin: 12px 0;
+            min-height: 55px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .fal-btn {
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .fal-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        /* ------------------ ستون کارت‌های شعر ------------------ */
+        .poem-stream {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .poem-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: var(--card-shadow);
+            scroll-margin-top: 100px;
+            transition: var(--transition);
+        }
+
+        .poem-card:hover {
+            border-color: var(--accent);
+        }
+
+        .poem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 12px;
+        }
+
+        .poem-title {
+            font-size: 1.25rem;
+            color: var(--ink);
+        }
+
+        .poem-meta {
+            font-size: 0.82rem;
+            color: var(--wood-tone);
+            background: var(--paper-soft);
+            padding: 3px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+        }
+
+        .poem-body {
+            font-size: 1.15rem;
+            line-height: 2.6;
+            white-space: pre-line;
+            text-align: center;
+            color: var(--ink);
+            margin: 18px 0 10px;
+            font-family: 'B Nazanin', Tahoma, sans-serif;
+        }
+
+        /* فقط استایل‌های جدید برای دکمه سه‌نقطه و باز شدن بیت دوم */
+        .expand-dots-btn {
+            display: inline-block;
+            margin: 4px auto 8px;
+            background: var(--paper-soft);
+            border: 1px solid var(--border);
+            color: var(--wood-tone);
+            padding: 2px 14px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+
+        .expand-dots-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--paper);
+        }
+
+        .hidden-verse-section {
+            display: none;
+            margin-top: 6px;
+        }
+
+        .full-poem-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--accent);
+            background: var(--paper-soft);
+            border: 1px solid var(--border);
+            padding: 5px 14px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .full-poem-link:hover {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .poem-footer {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-light);
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #empty-result {
+            display: none;
+            background: var(--paper);
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--ink-muted);
+        }
+
+        /* ------------------ پاورقی اختصاصی علی غلامی ------------------ */
+        .site-footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 32px 0 24px;
+            border-top: 3px solid var(--wood-tone);
+            margin-top: 50px;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .footer-quote {
+            font-size: 1rem;
+            color: #ffffff;
+            font-style: italic;
+        }
+
+        .footer-credits {
+            font-size: 0.88rem;
+            color: var(--footer-text);
+            opacity: 0.85;
+        }
+
+        /* ------------------ واکنش‌گرایی موبایل ------------------ */
+        @media (max-width: 820px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 74px;
+                right: 0;
+                left: 0;
+                background: var(--header-bg);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                padding: 16px;
+                gap: 10px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- نوار زنده تاریخ و زمان -->
+    <div class="live-bar">
+        <div class="container">
+            <span>📅 امروز: <strong id="live-date">در حال دریافت...</strong></span>
+            |
+            <span>⏰ ساعت: <strong id="live-clock">۰۰:۰۰:۰۰</strong></span>
+        </div>
+    </div>
+
+    <!-- سربرگ سایت -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand-area">
+                <div class="logo-mark">🌿</div>
+                <div class="brand-text">
+                    <h1>کلبه‌ای از جنس خیال</h1>
+                    <span>دفتر شعر و خلوت واژه‌ها</span>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-links" id="main-menu">
+                    <li><a href="index.html">خانه</a></li>
+                    <li><a href="poem.html" aria-current="page">شعرهای من</a></li>
+                    <li><a href="gallery.html">نگارخانه</a></li>
+                    <li><a href="about.html">درباره شاعر</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-tools">
+                <button class="theme-toggle-btn" id="theme-btn" aria-label="تغییر تم">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-text">حالت زیتونی (شب)</span>
+                </button>
+                <button class="menu-toggle" id="menu-btn" aria-label="منوی موبایل">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- هیرو -->
+        <section class="hero">
+            <span class="hero-tag">کلبه اختصاصی شعر</span>
+            <h2>خلوت‌سرای ترانه‌ها و غزل‌ها</h2>
+            <p>اینجا واژه‌ها آرام می‌گیرند، در سایه‌سار درختان خیال و بوی کاغذ پاییزی...</p>
+        </section>
+
+        <!-- جعبه ابزار (جستجو و اندازه متن) -->
+        <section class="toolbar">
+            <div class="search-box">
+                <input type="search" id="search-input" placeholder="جستجو در بین شعرها یا واژه‌ها..." autocomplete="off">
+            </div>
+            <div class="font-controls">
+                <span>اندازه قلم:</span>
+                <button id="font-decrease" title="کوچک‌تر">A−</button>
+                <button id="font-reset" title="اندازه استاندارد">A</button>
+                <button id="font-increase" title="بزرگ‌تر">A+</button>
+            </div>
+        </section>
+
+        <!-- چیدمان اصلی -->
+        <div class="main-layout">
+            <!-- ستون سایدبار -->
+            <aside class="sidebar">
+                <div class="side-widget">
+                    <h3>فهرست سروده‌ها</h3>
+                    <ul class="quick-links">
+                        <li><a href="#poem-1">✦ ترک شیرازی</a></li>
+                        <li><a href="#poem-2">✦ چون تو نیستی</a></li>
+                        <li><a href="#poem-3">✦ جالب نیست؟</a></li>
+                        <li><a href="#poem-4">✦ پشت به خیابان</a></li>
+                                        <li><a href="#poem-5">✦ مادر</a></li>
+                                        <li><a href="#poem-6">✦ عمر هم می گذرد</a></li>
+<li><a href="#poem-7">✦ دلگیر از خودم</a></li>
+
+                    </ul>
+                </div>
+
+                <div class="side-widget fal-card">
+                    <h3>تفأل حافظ</h3>
+                    <p class="fal-text" id="fal-display">نیت کن و دکمه را بزن تا بیتی از لسان‌الغیب بنشیند بر دلت...</p>
+                    <button class="fal-btn" id="fal-action">فال حافظ بگیر</button>
+                </div>
+            </aside>
+
+            <!-- ستون شعرها -->
+            <section class="poem-stream" id="poem-container">
+                <!-- شعر اول -->
+                <article class="poem-card" id="poem-1" data-title="ترک شیرازی">
+                    <div class="poem-header">
+                        <h3 class="poem-title">ترک شیرازی</h3>
+                        <span class="poem-meta">پاییز1385</span>
+                    </div>
+                    <div class="poem-body">
+اگر آن ترک شیرازی به دست آرد دل مارا
+کنم پیشکش به درگاهش ، هرآنچه کرد تقاضا را
+<button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
+<div class="hidden-verse-section">
+کسی که چیز می بخشد به خواست یار می بخشد
+شاید آن ترک شیرازی نخواهد  این هدایارا
+
+<div><a href="single-poem.html?id=poem-1" class="full-poem-link">هدایت به شعر کامل ←</a></div>
+</div>
+                    </div>
+                    <div class="poem-footer">
+                        <span>قالب: غزل</span>
+                        <span>شاعر: علی</span>
+                    </div>
+                </article>
+
+                <!-- شعر دوم -->
+                <article class="poem-card" id="poem-2" data-title="چون تو نیستی">
+                    <div class="poem-header">
+                        <h3 class="poem-title">چون تو نیستی</h3>
+                        <span class="poem-meta">آذرماه 1384</span>
+                    </div>
+                    <div class="poem-body">
+سیه شد روزگارم چون تو نیستی
+قرار بر دل ندارم چون تو نیستی
+
+<button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
+<div class="hidden-verse-section">
+یک دم بهر تو من دیوانه خوانند
+من این را دوست دارم چون تو نیستی
+
+<div><a href="single-poem.html?id=poem-2" class="full-poem-link">هدایت به شعر کامل ←</a></div>
+</div>
+                    </div>
+                    <div class="poem-footer">
+                        <span>قالب: دوبیتی پیوسته</span>
+                        <span>شاعر: علی</span>
+                    </div>
+                </article>
+
+                <!-- شعر سوم -->
+                <article class="poem-card" id="poem-3" data-title="جالب نیست؟">
+                    <div class="poem-header">
+                        <h3 class="poem-title">جالب نیست؟</h3>
+                        <span class="poem-meta">تقدیم به استاد مظفری</span>
+                    </div>
+                    <div class="poem-body">
+از کنار عمر خود می‌گذرم، جالب نیست؟
+خسته اما، پرغرور از این عبور، جالب نیست؟
+
+<button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
+<div class="hidden-verse-section">
+هفته تا آدینه‌اش رخ به من و ما بدهد
+بدوانم عمر با سرعت نور، جالب نیست؟ 
+
+<div><a href="single-poem.html?id=poem-3" class="full-poem-link">هدایت به شعر کامل ←</a></div>
+</div>
+                    </div>
+        <!-- شعر چهارم -->
+                <article class="poem-card" id="poem-4" data-title="پشت به خیابان">
+                    <div class="poem-header">
+                        <h3 class="poem-title">پشت به خیابان</h3>
+                        <span class="poem-meta">مرثیه ای از 18 دی</span>
+                    </div>
+                    <div class="poem-body">
+من هم دلم می‌خواست مثه تو حرفمو داد بزنم
+تو بغضِ ازدحامِ شهر، دردهامو فریاد بزنم
+
+<button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
+<div class="hidden-verse-section">
+من هم می‌خواستم که سپر شه مثه تو سینه‌ی من
+بشکنه قفلِ این قفس، طعنه به صیاد بزنم
+
+<div><a href="single-poem.html?id=poem-4" class="full-poem-link">هدایت به شعر کامل ←</a></div>
+</div>
+                    </div>
+                    <div class="poem-footer">
+                        <span>قالب: مثنوی کوتاه</span>
+                        <span>شاعر: علی</span>
+                    </div>
+                </article>
+        <!-- شعر چهارم -->
+                <article class="poem-card" id="poem-5" data-title="مادر">
+                    <div class="poem-header">
+                        <h3 class="poem-title">مادر</h3>
+                        <span class="poem-meta">برای مادر آسمانی ام</span>
+                    </div>
+                    <div class="poem-body">
+ای که می‌گن بهشت زیر پاهاته
+یه دنیا مبهوتِ اون غمِ نگاته
+
+<button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
+<div class="hidden-verse-section">
+ای که می‌گن فرشته‌ی زمینی
+چشم تو جای تموم غصه‌هاته
+
+<div><a href="single-poem.html?id=poem-5" class="full-poem-link">هدایت به شعر کامل ←</a></div>
+</div>
+                    </div>
+                    <div class="poem-footer">
+                        <span>قالب: مثنوی کوتاه</span>
+                        <span>شاعر: علی</span>
+                    </div>
+                </article>
+        <!-- شعر پنجم -->
+                <article class="poem-card" id="poem-6" data-title="عمر هم می گذرد">
+                    <div class="poem-header">
+                        <h3 class="poem-title">عمر هم می گذرد</h3>
+                        <span class="poem-meta">در شتاب ثانیه ها</span>
+                    </div>
+                    <div class="poem-body">
+مادرم همچون شمع،
+
+پدرم همچون باد…
+<button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
+<div class="hidden-verse-section">
+چه سفر زود رسید!
+
+و غم تنهایی،
+<div><a href="single-poem.html?id=poem-6" class="full-poem-link">هدایت به شعر کامل ←</a></div>
+</div>
+                    </div>
+                    <div class="poem-footer">
+                        <span>قالب: مثنوی کوتاه</span>
+                        <span>شاعر: علی</span>
+                    </div>
+                </article>
+ <!-- شعر هفتم -->
+                <article class="poem-card" id="poem-7" data-title="دلگیر از خودم">
+                    <div class="poem-header">
+                        <h3 class="poem-title">دلگیر از خودم</h3>
+                        <span class="poem-meta">پبهار 1390</span>
+                    </div>
+                    <div class="poem-body">
+گاهی از غصه لبریز میشه قلبم
+چشام از عکس توی آینه سیره
+<button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
+<div class="hidden-verse-section">
+نمی‌دونم چه دردیه خدایا
+یه وقتا دلم از خودم می‌گیره
+<div><a href="single-poem.html?id=poem-7" class="full-poem-link">هدایت به شعر کامل ←</a></div>
+</div>
+                    </div>
+                    <div class="poem-footer">
+                        <span>قالب: غزل</span>
+                        <span>شاعر: علی</span>
+                    </div>
+                </article>
+
+
+
+                <div id="empty-result">
+                    <p>هیچ شعری با این عنوان یا کلمه پیدا نشد! 🍂</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- فوتر اختصاصی علی غلامی -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-quote">«در خلوت روشن خیال، واژه‌ها حقیقتِ جان را بازمی‌گویند...»</p>
+            <p class="footer-credits">
+                طراحی و کدنویسی وب‌سایت: <strong>علی غلامی</strong> | پروژه پایان‌ترم طراحی وب ۱۴۰۵
+            </p>
+        </div>
+    </footer>
+
+    <!-- کدهای تعاملی جاوااسکریپت -->
+    <script>
+        // تابع باز کردن بیت دوم و لینک شعر کامل با کلیک روی سه نقطه
+        function toggleVerse(btn) {
+            const hiddenSection = btn.nextElementSibling;
+            if (hiddenSection.style.display === 'block') {
+                hiddenSection.style.display = 'none';
+                btn.textContent = '...';
+            } else {
+                hiddenSection.style.display = 'block';
+                btn.textContent = '▲ بستن';
+            }
+        }
+
+        // ۱. کنترل منوی همبرگری موبایل
+        const menuBtn = document.getElementById('menu-btn');
+        const mainMenu = document.getElementById('main-menu');
+        menuBtn.addEventListener('click', () => {
+            mainMenu.classList.toggle('open');
+        });
+
+        // ۲. ساعت و تاریخ جلالی زنده
+        function updateLiveClock() {
+            const now = new Date();
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            const persianDate = new Intl.DateTimeFormat('fa-IR', dateOptions).format(now);
+            document.getElementById('live-date').textContent = persianDate;
+
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            const persianTime = new Intl.DateTimeFormat('fa-IR', timeOptions).format(now);
+            document.getElementById('live-clock').textContent = persianTime;
+        }
+        setInterval(updateLiveClock, 1000);
+        updateLiveClock();
+
+        // ۳. تغییر تم (روز و شب اختصاصی)
+        const themeBtn = document.getElementById('theme-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const rootHtml = document.documentElement;
+
+        const savedTheme = localStorage.getItem('ali_poetry_theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = rootHtml.getAttribute('data-theme');
+            const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+            applyTheme(nextTheme);
+            localStorage.setItem('ali_poetry_theme', nextTheme);
+        });
+
+        function applyTheme(theme) {
+            rootHtml.setAttribute('data-theme', theme);
+            if (theme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'حالت چوب و پاییز (روز)';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'حالت زیتونی (شب)';
+            }
+        }
+
+        // ۴. جستجوی زنده در نام و محتوای شعرها (شامل بیت اول و مخفی)
+        const searchInput = document.getElementById('search-input');
+        const poemCards = document.querySelectorAll('.poem-card');
+        const emptyResult = document.getElementById('empty-result');
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            poemCards.forEach(card => {
+                const title = (card.dataset.title || '').toLowerCase();
+                const body = card.querySelector('.poem-body').textContent.toLowerCase();
+
+                if (title.includes(query) || body.includes(query)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            emptyResult.style.display = visibleCount === 0 ? 'block' : 'none';
+        });
+
+        // ۵. تنظیم سایز فونت با دکمه‌ها
+        let currentRem = 1.15;
+        const poemBodies = document.querySelectorAll('.poem-body');
+
+        document.getElementById('font-increase').addEventListener('click', () => {
+            if (currentRem < 1.7) {
+                currentRem += 0.1;
+                applyFontSize();
+            }
+        });
+
+        document.getElementById('font-decrease').addEventListener('click', () => {
+            if (currentRem > 0.9) {
+                currentRem -= 0.1;
+                applyFontSize();
+            }
+        });
+
+        document.getElementById('font-reset').addEventListener('click', () => {
+            currentRem = 1.15;
+            applyFontSize();
+        });
+
+        function applyFontSize() {
+            poemBodies.forEach(el => el.style.fontSize = `${currentRem.toFixed(2)}rem`);
+        }
+
+        // ۶. فال حافظ تصادفی
+        const hafezPoems = [
+            "یوسف گم‌گشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور",
+            "ساقیا آمدنِ عید مبارک بادت\nوان مواعید که دادی مرواد از یادت",
+            "در بیابان گر به شوق کعبه خواهی زد قدم\nسرزنش‌ها گر کند خار مغیلان غم مخور",
+            "بوی خوش تو هر که ز باد صبا شنید\nاز یار آشنا سخن آشنا شنید",
+            "صلاح کار کجا و من خراب کجا\nببین تفاوت ره کز کجاست تا به کجا"
+        ];
+
+        document.getElementById('fal-action').addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * hafezPoems.length);
+            const falDisplay = document.getElementById('fal-display');
+            falDisplay.style.opacity = '0';
+            setTimeout(() => {
+                falDisplay.textContent = hafezPoems[randomIndex];
+                falDisplay.style.opacity = '1';
+            }, 200);
+        });
+    </script>
+</body>
+</html>

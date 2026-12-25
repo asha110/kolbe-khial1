@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کلبه‌ای از جنس خیال | صفحه اصلی</title>
+    <style>
+        :root {
+            --bg-page: #f6f2ea;
+            --paper: #ffffff;
+            --paper-soft: #fbf9f5;
+            --ink: #2b231d;
+            --ink-muted: #6e645a;
+            --accent: #3d5a45;
+            --accent-hover: #2e4434;
+            --wood-tone: #a86539;
+            --border: #e0d7c9;
+            --border-light: #ece5d9;
+            --header-bg: #fdfbf7;
+            --footer-bg: #221c17;
+            --footer-text: #e7dfd5;
+            --card-shadow: 0 10px 30px rgba(43, 35, 29, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        html[data-theme="dark"] {
+            --bg-page: #191e1a;
+            --paper: #222923;
+            --paper-soft: #273029;
+            --ink: #eae6dd;
+            --ink-muted: #a7a297;
+            --accent: #78a280;
+            --accent-hover: #92b899;
+            --wood-tone: #d98f5a;
+            --border: #353f37;
+            --border-light: #3f4b41;
+            --header-bg: #1e241f;
+            --footer-bg: #121613;
+            --footer-text: #cbc4b7;
+            --card-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Tahoma, 'Segoe UI', Arial, sans-serif; background-color: var(--bg-page); color: var(--ink); line-height: 1.9; transition: var(--transition); }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
+        .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+        .live-bar { background-color: var(--paper-soft); border-bottom: 1px solid var(--border-light); font-size: 0.85rem; color: var(--ink-muted); padding: 6px 0; text-align: center; }
+        .site-header { background-color: var(--header-bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; transition: var(--transition); box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        .header-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .brand-area { display: flex; align-items: center; gap: 12px; }
+        .logo-mark { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+        .brand-text h1 { font-size: 1.25rem; font-weight: bold; color: var(--ink); line-height: 1.2; }
+        .brand-text span { font-size: 0.8rem; color: var(--ink-muted); }
+        .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+        .nav-links a { padding: 8px 14px; border-radius: 8px; font-size: 0.95rem; color: var(--ink-muted); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--accent); background-color: var(--paper-soft); font-weight: bold; }
+        .header-tools { display: flex; align-items: center; gap: 10px; }
+        .theme-toggle-btn { background: var(--paper-soft); border: 1px solid var(--border); color: var(--ink); padding: 7px 14px; border-radius: 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; transition: var(--transition); }
+        .menu-toggle { display: none; background: var(--paper-soft); border: 1px solid var(--border); color: var(--ink); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+
+        /* ویژوال هیرو اختصاصی صفحه اصلی */
+        .home-hero {
+            background: linear-gradient(135deg, var(--paper), var(--paper-soft));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 50px 30px;
+            margin: 36px 0;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+        .home-hero .tag { display: inline-block; background: var(--paper); border: 1px solid var(--border); color: var(--wood-tone); padding: 4px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 16px; }
+        .home-hero h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 16px; color: var(--ink); }
+        .home-hero p { max-width: 680px; margin: 0 auto 24px; color: var(--ink-muted); font-size: 1.05rem; }
+        .cta-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+        .btn-primary { background: var(--accent); color: #fff; padding: 12px 26px; border-radius: 10px; font-weight: bold; transition: var(--transition); }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary { background: var(--paper); border: 1px solid var(--border); color: var(--ink); padding: 12px 24px; border-radius: 10px; transition: var(--transition); }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* کارت‌های ویژگی ۳ تایی */
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 50px; }
+        .feature-card { background: var(--paper); border: 1px solid var(--border); border-radius: 16px; padding: 26px; box-shadow: var(--card-shadow); text-align: center; transition: var(--transition); }
+        .feature-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .feature-icon { font-size: 2.2rem; margin-bottom: 14px; display: inline-block; }
+        .feature-card h3 { font-size: 1.2rem; color: var(--ink); margin-bottom: 10px; }
+        .feature-card p { font-size: 0.92rem; color: var(--ink-muted); }
+
+        .site-footer { background-color: var(--footer-bg); color: var(--footer-text); padding: 32px 0 24px; border-top: 3px solid var(--wood-tone); margin-top: 50px; text-align: center; }
+        .footer-quote { font-size: 1rem; color: #fff; font-style: italic; margin-bottom: 8px; }
+        .footer-credits { font-size: 0.88rem; opacity: 0.85; }
+
+        @media (max-width: 820px) {
+            .menu-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 74px; right: 0; left: 0; background: var(--header-bg); border-bottom: 1px solid var(--border); flex-direction: column; padding: 16px; gap: 10px; }
+            .nav-links.open { display: flex; }
+        }
+    </style>
+</head>
+<body>
+    <div class="live-bar">
+        <div class="container">
+            <span>📅 امروز: <strong id="live-date">در حال دریافت...</strong></span> | 
+            <span>⏰ ساعت: <strong id="live-clock">۰۰:۰۰:۰۰</strong></span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand-area">
+                <div class="logo-mark">🌿</div>
+                <div class="brand-text">
+                    <h1>کلبه‌ای از جنس خیال</h1>
+                    <span>دفتر شعر و خلوت واژه‌ها</span>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-links" id="main-menu">
+                    <li><a href="index.html" aria-current="page">خانه</a></li>
+                    <li><a href="poem.html">شعرهای من</a></li>
+                    <li><a href="gallery.html">نگارخانه</a></li>
+                    <li><a href="about.html">درباره شاعر</a></li>
+                </ul>
+            </nav>
+            <div class="header-tools">
+                <button class="theme-toggle-btn" id="theme-btn"><span id="theme-icon">🌙</span><span id="theme-text">حالت زیتونی</span></button>
+                <button class="menu-toggle" id="menu-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="home-hero">
+            <span class="tag">به کلبه شاعرانه خوش آمدید</span>
+            <h2>آرامش واژه‌ها در پناه خیال و پاییز</h2>
+            <p>اینجا جایی است برای فرار از روزمرگی‌های شتاب‌زده؛ جایی برای غرق شدن در نوای غزل، خلوت دنج چوبین و هوای بارانی کلمات.</p>
+            <div class="cta-group">
+                <a href="poem.html" class="btn-primary">خواندن سروده‌ها ✦</a>
+                <a href="gallery.html" class="btn-secondary">دیدن نگارخانه خیال</a>
+            </div>
+        </section>
+
+        <section class="grid-cards">
+            <div class="feature-card">
+                <span class="feature-icon">📜</span>
+                <h3>دفتر غزل و ترانه</h3>
+                <p>مجموعه‌ای از سروده‌های نو و کلاسیک با امکان تغییر اندازه قلم و جستجوی لحظه‌ای میان ابیات.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🍂</span>
+                <h3>فال روزانه حافظ</h3>
+                <p>تفألی با یک کلیک به لسان‌الغیب شیرازی تا پیام روزت را از زبان شعر دریابی.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎨</span>
+                <h3>نگارخانه احساس</h3>
+                <p>تصاویری از دست‌نوشته‌ها، مناظر پاییزی و کلبه چوبی که الهام‌بخش سرودن بوده‌اند.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-quote">«در خلوت روشن خیال، واژه‌ها حقیقتِ جان را بازمی‌گویند...»</p>
+            <p class="footer-credits">طراحی و کدنویسی وب‌سایت: <strong>علی غلامی</strong> | پروژه پایان‌ترم طراحی وب ۱۴۰۵</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mainMenu = document.getElementById('main-menu');
+        menuBtn.addEventListener('click', () => mainMenu.classList.toggle('open'));
+
+        function updateLiveClock() {
+            const now = new Date();
+            document.getElementById('live-date').textContent = new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(now);
+            document.getElementById('live-clock').textContent = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now);
+        }
+        setInterval(updateLiveClock, 1000); updateLiveClock();
+
+        const themeBtn = document.getElementById('theme-btn');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const rootHtml = document.documentElement;
+        const savedTheme = localStorage.getItem('ali_poetry_theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeBtn.addEventListener('click', () => {
+            const nextTheme = rootHtml.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            applyTheme(nextTheme);
+            localStorage.setItem('ali_poetry_theme', nextTheme);
+        });
+
+        function applyTheme(theme) {
+            rootHtml.setAttribute('data-theme', theme);
+            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+            themeText.textContent = theme === 'dark' ? 'حالت چوب و پاییز' : 'حالت زیتونی';
+        }
+    </script>
+</body>
+</html>
