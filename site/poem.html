@@ -566,6 +566,13 @@
                 position: static;
             }
         }
+    
+        /* مصرع‌های دو به دو روبروی هم (دو ستونه) */
+        .couplet-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px 24px;margin:2px 0;width:100%}
+        .couplet-row span{text-align:center}
+        .single-line{text-align:center}
+        @media(max-width:560px){.couplet-row{grid-template-columns:1fr 1fr;gap:4px 10px}.couplet-row span{font-size:.82rem;line-height:1.9;overflow-wrap:anywhere}}
+
     </style>
 </head>
 <body>
@@ -644,6 +651,8 @@
                                         <li><a href="#poem-5">✦ مادر</a></li>
                                         <li><a href="#poem-6">✦ عمر هم می گذرد</a></li>
 <li><a href="#poem-7">✦ دلگیر از خودم</a></li>
+<li><a href="#poem-8">✦ عذاب رفتن</a></li>
+<li><a href="#poem-9">✦ من بدون نقاب</a></li>
 
                     </ul>
                 </div>
@@ -664,13 +673,12 @@
                         <span class="poem-meta">پاییز1385</span>
                     </div>
                     <div class="poem-body">
-اگر آن ترک شیرازی به دست آرد دل مارا
-کنم پیشکش به درگاهش ، هرآنچه کرد تقاضا را
+<div class="single-line">اگر آن ترک شیرازی به دست آرد دل ما را</div>
+<div class="single-line">کنم پیشکش به درگاهش، هرآنچه کرد تقاضا را</div>
 <button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
 <div class="hidden-verse-section">
-کسی که چیز می بخشد به خواست یار می بخشد
-شاید آن ترک شیرازی نخواهد  این هدایارا
-
+<div class="single-line">کسی که چیز می‌بخشد به خواستِ یار می‌بخشد</div>
+<div class="single-line">شاید آن ترک شیرازی نخواهد این هدایا را!</div>
 <div><a href="single-poem.html?id=poem-1" class="full-poem-link">هدایت به شعر کامل ←</a></div>
 </div>
                     </div>
@@ -680,21 +688,16 @@
                     </div>
                 </article>
 
-                <!-- شعر دوم -->
                 <article class="poem-card" id="poem-2" data-title="چون تو نیستی">
                     <div class="poem-header">
                         <h3 class="poem-title">چون تو نیستی</h3>
                         <span class="poem-meta">آذرماه 1384</span>
                     </div>
                     <div class="poem-body">
-سیه شد روزگارم چون تو نیستی
-قرار بر دل ندارم چون تو نیستی
-
+<div class="couplet-row"><span>سیه شد روزگارم چون تو نیستی</span><span>قرار بر دل ندارم چون تو نیستی</span></div>
 <button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
 <div class="hidden-verse-section">
-یک دم بهر تو من دیوانه خوانند
-من این را دوست دارم چون تو نیستی
-
+<div class="couplet-row"><span>یک دم بهر تو من دیوانه خوانند</span><span>من این را دوست دارم چون تو نیستی</span></div>
 <div><a href="single-poem.html?id=poem-2" class="full-poem-link">هدایت به شعر کامل ←</a></div>
 </div>
                     </div>
@@ -704,39 +707,37 @@
                     </div>
                 </article>
 
-                <!-- شعر سوم -->
                 <article class="poem-card" id="poem-3" data-title="جالب نیست؟">
                     <div class="poem-header">
                         <h3 class="poem-title">جالب نیست؟</h3>
                         <span class="poem-meta">تقدیم به استاد مظفری</span>
                     </div>
                     <div class="poem-body">
-از کنار عمر خود می‌گذرم، جالب نیست؟
-خسته اما، پرغرور از این عبور، جالب نیست؟
-
+<div class="single-line">از کنار عمر خود می‌گذرم، جالب نیست؟</div>
+<div class="single-line">خسته اما، پرغرور از این عبور، جالب نیست؟</div>
 <button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
 <div class="hidden-verse-section">
-هفته تا آدینه‌اش رخ به من و ما بدهد
-بدوانم عمر با سرعت نور، جالب نیست؟ 
-
+<div class="single-line">هفته تا آدینه‌اش رخ به من و ما بدهد</div>
+<div class="single-line">بدوانم عمر با سرعت نور، جالب نیست؟</div>
 <div><a href="single-poem.html?id=poem-3" class="full-poem-link">هدایت به شعر کامل ←</a></div>
 </div>
                     </div>
-        <!-- شعر چهارم -->
+                    <div class="poem-footer">
+                        <span>قالب: مثنوی کوتاه</span>
+                        <span>شاعر: علی</span>
+                    </div>
+                </article>
+
                 <article class="poem-card" id="poem-4" data-title="پشت به خیابان">
                     <div class="poem-header">
                         <h3 class="poem-title">پشت به خیابان</h3>
                         <span class="poem-meta">مرثیه ای از 18 دی</span>
                     </div>
                     <div class="poem-body">
-من هم دلم می‌خواست مثه تو حرفمو داد بزنم
-تو بغضِ ازدحامِ شهر، دردهامو فریاد بزنم
-
+<div class="couplet-row"><span>من هم دلم می‌خواست مثه تو حرفمو داد بزنم</span><span>تو بغضِ ازدحامِ شهر، دردهامو فریاد بزنم</span></div>
 <button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
 <div class="hidden-verse-section">
-من هم می‌خواستم که سپر شه مثه تو سینه‌ی من
-بشکنه قفلِ این قفس، طعنه به صیاد بزنم
-
+<div class="couplet-row"><span>من هم می‌خواستم که سپر شه مثه تو سینه‌ی من</span><span>بشکنه قفلِ این قفس، طعنه به صیاد بزنم</span></div>
 <div><a href="single-poem.html?id=poem-4" class="full-poem-link">هدایت به شعر کامل ←</a></div>
 </div>
                     </div>
@@ -745,21 +746,19 @@
                         <span>شاعر: علی</span>
                     </div>
                 </article>
-        <!-- شعر چهارم -->
+
                 <article class="poem-card" id="poem-5" data-title="مادر">
                     <div class="poem-header">
                         <h3 class="poem-title">مادر</h3>
                         <span class="poem-meta">برای مادر آسمانی ام</span>
                     </div>
                     <div class="poem-body">
-ای که می‌گن بهشت زیر پاهاته
-یه دنیا مبهوتِ اون غمِ نگاته
-
+<div class="single-line">ای که می‌گن بهشت زیر پاهاته</div>
+<div class="single-line">یه دنیا مبهوتِ اون غمِ نگاته</div>
 <button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
 <div class="hidden-verse-section">
-ای که می‌گن فرشته‌ی زمینی
-چشم تو جای تموم غصه‌هاته
-
+<div class="single-line">ای که می‌گن فرشته‌ی زمینی</div>
+<div class="single-line">چشم تو جای تموم غصه‌هاته</div>
 <div><a href="single-poem.html?id=poem-5" class="full-poem-link">هدایت به شعر کامل ←</a></div>
 </div>
                     </div>
@@ -768,21 +767,19 @@
                         <span>شاعر: علی</span>
                     </div>
                 </article>
-        <!-- شعر پنجم -->
+
                 <article class="poem-card" id="poem-6" data-title="عمر هم می گذرد">
                     <div class="poem-header">
                         <h3 class="poem-title">عمر هم می گذرد</h3>
                         <span class="poem-meta">در شتاب ثانیه ها</span>
                     </div>
                     <div class="poem-body">
-مادرم همچون شمع،
-
-پدرم همچون باد…
+<div class="single-line">مادرم همچون شمع،</div>
+<div class="single-line">پدرم همچون باد…</div>
 <button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
 <div class="hidden-verse-section">
-چه سفر زود رسید!
-
-و غم تنهایی،
+<div class="single-line">چه سفر زود رسید!</div>
+<div class="single-line">و غم تنهایی،</div>
 <div><a href="single-poem.html?id=poem-6" class="full-poem-link">هدایت به شعر کامل ←</a></div>
 </div>
                     </div>
@@ -791,19 +788,17 @@
                         <span>شاعر: علی</span>
                     </div>
                 </article>
- <!-- شعر هفتم -->
+
                 <article class="poem-card" id="poem-7" data-title="دلگیر از خودم">
                     <div class="poem-header">
                         <h3 class="poem-title">دلگیر از خودم</h3>
                         <span class="poem-meta">پبهار 1390</span>
                     </div>
                     <div class="poem-body">
-گاهی از غصه لبریز میشه قلبم
-چشام از عکس توی آینه سیره
+<div class="couplet-row"><span>گاهی از غصه لبریز میشه قلبم</span><span>چشام از عکس توی آینه سیره</span></div>
 <button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
 <div class="hidden-verse-section">
-نمی‌دونم چه دردیه خدایا
-یه وقتا دلم از خودم می‌گیره
+<div class="couplet-row"><span>نمی‌دونم چه دردیه خدایا</span><span>یه وقتا دلم از خودم می‌گیره</span></div>
 <div><a href="single-poem.html?id=poem-7" class="full-poem-link">هدایت به شعر کامل ←</a></div>
 </div>
                     </div>
@@ -813,9 +808,45 @@
                     </div>
                 </article>
 
+                <article class="poem-card" id="poem-8" data-title="عذاب رفتن">
+                    <div class="poem-header">
+                        <h3 class="poem-title">عذاب رفتن</h3>
+                        <span class="poem-meta">عذاب رفتن</span>
+                    </div>
+                    <div class="poem-body">
+<div class="couplet-row"><span>به او قول داده بودم می‌روم، رفتم</span><span>بدون هیچ ردّی و نشونی</span></div>
+<button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
+<div class="hidden-verse-section">
+<div class="couplet-row"><span>نذاشتم سایه‌گیر چتر من باشه</span><span>در این شهر پر از نامهربونی</span></div>
+<div><a href="single-poem.html?id=poem-8" class="full-poem-link">هدایت به شعر کامل ←</a></div>
+</div>
+                    </div>
+                    <div class="poem-footer">
+                        <span>قالب: غزل</span>
+                        <span>شاعر: علی</span>
+                    </div>
+                </article>
 
+                <article class="poem-card" id="poem-9" data-title="من بدون نقاب">
+                    <div class="poem-header">
+                        <h3 class="poem-title">من بدون نقاب</h3>
+                        <span class="poem-meta">من بدون نقاب</span>
+                    </div>
+                    <div class="poem-body">
+<div class="couplet-row"><span>از نگاه شهر بیزارم ، دلم اینگونه می خواهد</span><span>ز بیزاری خود زارم  ، دلم اینگونه می خواهد</span></div>
+<button type="button" class="expand-dots-btn" onclick="toggleVerse(this)" title="مشاهده بیت بعد">...</button>
+<div class="hidden-verse-section">
+<div class="couplet-row"><span>سراپا گرگ می بینند ، مرااین بره های شهر</span><span>چو سر دل نهان دارم  ، دلم اینگونه می خواهد</span></div>
+<div><a href="single-poem.html?id=poem-9" class="full-poem-link">هدایت به شعر کامل ←</a></div>
+</div>
+                    </div>
+                    <div class="poem-footer">
+                        <span>قالب: غزل</span>
+                        <span>شاعر: علی</span>
+                    </div>
+                </article>
 
-                <div id="empty-result">
+<div id="empty-result">
                     <p>هیچ شعری با این عنوان یا کلمه پیدا نشد! 🍂</p>
                 </div>
             </section>
