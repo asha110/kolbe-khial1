@@ -15,6 +15,11 @@
 <form method="post" action="/admin/guestbook/{{n.id}}/reject"><input type="hidden" name="csrf" value="{{csrf}}"><button class="bad">رد و حذف</button></form></article>
 {% else %}<p>یادگاری در انتظار وجود ندارد.</p>{% endfor %}
 
+<h2>📖 یادگاری‌های منتشرشده</h2>
+{% for n in approved_notes %}<article><h3>🌱 {{n.name}}</h3><p>{{n.text}}</p><small>{{n.created_at}}</small>
+<form method="post" action="/admin/guestbook/{{n.id}}/delete" onsubmit="return confirm('این یادگاری برای همیشه حذف شود؟')"><input type="hidden" name="csrf" value="{{csrf}}"><button class="bad">حذف یادگاری</button></form></article>
+{% else %}<p>یادگاری منتشرشده‌ای وجود ندارد.</p>{% endfor %}
+
 <h2>🖼️ عکس‌های گالری در انتظار بررسی</h2>
 {% for g in pics %}<article><h3>{{g.title}} — {{g.name}}</h3><img src="/admin/gallery-image/{{g.id}}" alt=""><p>{{g.description}}</p><small>{{g.created_at}}</small>
 <form method="post" action="/admin/gallery/{{g.id}}/approve"><input type="hidden" name="csrf" value="{{csrf}}"><button class="ok">تأیید و انتشار</button></form>
