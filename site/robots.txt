@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kolbe-khial1.onrender.com/sitemap.xml
