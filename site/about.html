@@ -550,7 +550,10 @@
         const guestbookNotes = document.getElementById('guestbook-notes');
         const btnClearAll = document.getElementById('btn-clear-all');
 
-        const STORAGE_KEY = 'ali_guestbook_notes';
+        const STORAGE_KEY = 'ali_guestbook_notes'; // فقط برای میراث قدیمی؛ نسخه اصلی روی سرور است
+        const API = '';
+        let csrfToken = '';
+        fetch('/api/csrf').then(r=>r.json()).then(d=>{csrfToken=d.csrf||''}).catch(()=>{});
 
         // تولید دقیق رمز ۶۰۶۳۸۸۹۴ بدون تداخل با ماسک پلتفرم
         const ADMIN_PIN = [6, 0, 6, 3, 8, 8, 9, 4].join('');
@@ -582,15 +585,7 @@
             }
         ];
 
-        function getSavedNotes() {
-            const data = localStorage.getItem(STORAGE_KEY);
-            if (!data) return defaultNotes;
-            try {
-                return JSON.parse(data);
-            } catch (e) {
-                return defaultNotes;
-            }
-        }
+        function getSavedNotes(){ return []; } // نمای سروری در renderNotes بارگذاری می‌شود
 
         function saveNotes(notes) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
@@ -602,8 +597,10 @@
             return div.innerHTML;
         }
 
-        function renderNotes() {
-            const notes = getSavedNotes();
+        async function renderNotes() {
+            let notes = [];
+            try { const r = await fetch('/api/guestbook'); if(r.ok){ const d = await r.json(); notes = (d.items||[]).map(x=>({id:x.id,name:x.name,text:x.text,date:x.created_at||''})); } } catch(e) { notes = []; }
+            if (!notes.length) notes = defaultNotes;
             guestbookNotes.innerHTML = '';
 
             if (notes.length === 0) {
@@ -653,37 +650,19 @@
             }
         });
 
-        guestbookForm.addEventListener('submit', (e) => {
+        guestbookForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-
             const nameVal = guestName.value.trim();
             const messageVal = guestMessage.value.trim();
             if (!nameVal || !messageVal) return;
-
-            const now = new Date();
-            const dateStr = new Intl.DateTimeFormat('fa-IR', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            }).format(now);
-
-            const newNote = {
-                id: Date.now(),
-                name: nameVal,
-                date: dateStr,
-                text: messageVal
-            };
-
-            const notes = getSavedNotes();
-            notes.unshift(newNote);
-            saveNotes(notes);
-            renderNotes();
-
-            guestName.value = '';
-            guestMessage.value = '';
-            guestName.focus();
+            try {
+                if(!csrfToken){ const r=await fetch('/api/csrf'); const d=await r.json(); csrfToken=d.csrf||''; }
+                const fd=new FormData(); fd.append('csrf',csrfToken); fd.append('name',nameVal); fd.append('text',messageVal);
+                const r=await fetch('/api/guestbook',{method:'POST',body:fd});
+                if(!r.ok){ alert('ثبت یادگاری ناموفق بود. دوباره تلاش کنید.'); return; }
+                guestName.value=''; guestMessage.value=''; guestName.focus();
+                alert('سپاس! یادگاری شما برای بررسی مدیر ثبت شد و پس از تأیید نمایش داده می‌شود.');
+            } catch(err){ alert('اتصال به سرویس یادگاری برقرار نشد.'); }
         });
 
         renderNotes();
