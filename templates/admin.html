@@ -1,1 +1,22 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>مدیریت صداها</title><h1>صداهای در انتظار بررسی</h1><form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button>خروج</button></form>{% for x in rows %}<article><h2>{{x.name}} — {{x.poem_id}}</h2><audio controls src="/audio/{{x.id}}"></audio><form method="post" action="/admin/{{x.id}}/approve"><input type="hidden" name="csrf" value="{{csrf}}"><button>تأیید و انتشار</button></form><form method="post" action="/admin/{{x.id}}/reject"><input type="hidden" name="csrf" value="{{csrf}}"><button>رد و حذف</button></form></article>{% else %}<p>صدای در انتظار وجود ندارد.</p>{% endfor %}
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>مدیریت کلبه</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;background:#f6f2ea;color:#2b231d;margin:0;padding:20px}h1{font-size:1.4rem}article,.card{background:#fff;border:1px solid #e0d7c9;border-radius:12px;padding:14px;margin:12px 0}button{border:1px solid #d8cfbe;border-radius:8px;background:#fff;padding:6px 14px;cursor:pointer}img{max-width:280px;border-radius:8px}audio{width:100%}.ok{color:#3d5a45}.bad{color:#b23b35}</style>
+<h1>پنل مدیریت کلبه‌ای از جنس خیال</h1>
+<form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{csrf}}"><button>خروج</button></form>
+
+<h2>🎙️ صداهای در انتظار بررسی</h2>
+{% for x in rows %}<article><h3>{{x.name}} — {{x.poem_id}}</h3><audio controls src="/audio/{{x.id}}"></audio>
+<form method="post" action="/admin/{{x.id}}/approve"><input type="hidden" name="csrf" value="{{csrf}}"><button class="ok">تأیید و انتشار</button></form>
+<form method="post" action="/admin/{{x.id}}/reject"><input type="hidden" name="csrf" value="{{csrf}}"><button class="bad">رد و حذف</button></form></article>
+{% else %}<p>صدای در انتظار وجود ندارد.</p>{% endfor %}
+
+<h2>📖 یادگاری‌های در انتظار بررسی</h2>
+{% for n in notes %}<article><h3>🌱 {{n.name}}</h3><p>{{n.text}}</p><small>{{n.created_at}}</small>
+<form method="post" action="/admin/guestbook/{{n.id}}/approve"><input type="hidden" name="csrf" value="{{csrf}}"><button class="ok">تأیید و انتشار</button></form>
+<form method="post" action="/admin/guestbook/{{n.id}}/reject"><input type="hidden" name="csrf" value="{{csrf}}"><button class="bad">رد و حذف</button></form></article>
+{% else %}<p>یادگاری در انتظار وجود ندارد.</p>{% endfor %}
+
+<h2>🖼️ عکس‌های گالری در انتظار بررسی</h2>
+{% for g in pics %}<article><h3>{{g.title}} — {{g.name}}</h3><img src="/admin/gallery-image/{{g.id}}" alt=""><p>{{g.description}}</p><small>{{g.created_at}}</small>
+<form method="post" action="/admin/gallery/{{g.id}}/approve"><input type="hidden" name="csrf" value="{{csrf}}"><button class="ok">تأیید و انتشار</button></form>
+<form method="post" action="/admin/gallery/{{g.id}}/reject"><input type="hidden" name="csrf" value="{{csrf}}"><button class="bad">رد و حذف</button></form></article>
+{% else %}<p>عکسی در انتظار وجود ندارد.</p>{% endfor %}
