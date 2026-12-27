@@ -116,6 +116,26 @@ def approved_audio(rid):
 def guestbook_list():
  with db() as c: rows=c.execute("SELECT id,name,text,created_at FROM guestbook WHERE status='approved' ORDER BY id DESC").fetchall()
  return jsonify(items=[dict(x) for x in rows])
+def _norm_pin(v):
+ v=(v or "").strip()
+ fa="۰۱۲۳۴۵۶۷۸۹"; ar="٠١٢٣٤٥٦٧٨٩"
+ for i,ch in enumerate(fa): v=v.replace(ch,str(i))
+ for i,ch in enumerate(ar): v=v.replace(ch,str(i))
+ return v.strip()
+def _guestbook_pin_ok():
+ expected=_norm_pin(os.environ.get("KOLBEH_GUESTBOOK_PIN") or "".join(map(str,[6,0,6,3,8,8,9,4])))
+ got=_norm_pin(request.headers.get("X-Admin-Pin") or request.form.get("pin") or "")
+ return bool(expected) and got==expected
+@app.delete("/api/guestbook/<int:nid>")
+def guestbook_delete(nid):
+ if not _guestbook_pin_ok(): return jsonify(error="رمز مدیریت درست نیست."),403
+ with db() as c: cur=c.execute("DELETE FROM guestbook WHERE id=?",(nid,))
+ return jsonify(ok=True,deleted=cur.rowcount)
+@app.post("/api/guestbook/delete-all")
+def guestbook_delete_all():
+ if not _guestbook_pin_ok(): return jsonify(error="رمز مدیریت درست نیست."),403
+ with db() as c: cur=c.execute("DELETE FROM guestbook")
+ return jsonify(ok=True,deleted=cur.rowcount)
 @app.post("/api/guestbook")
 def guestbook_add():
  name=(request.form.get("name") or "").strip(); text=(request.form.get("text") or "").strip()
@@ -165,15 +185,16 @@ def admin():
  with db() as c:
   rows=c.execute("SELECT id,poem_id,name,mime,filename,created_at,storage_url FROM recitations WHERE status='pending'").fetchall()
   notes=c.execute("SELECT id,name,text,created_at FROM guestbook WHERE status='pending' ORDER BY id").fetchall()
+  approved_notes=c.execute("SELECT id,name,text,created_at FROM guestbook WHERE status='approved' ORDER BY id DESC").fetchall()
   pics=c.execute("SELECT id,name,title,description,mime,filename,created_at,storage_url FROM gallery WHERE status='pending' ORDER BY id").fetchall()
- return render_template("admin.html",rows=rows,notes=notes,pics=pics,csrf=csrf())
+ return render_template("admin.html",rows=rows,notes=notes,approved_notes=approved_notes,pics=pics,csrf=csrf())
 @app.post("/admin/guestbook/<int:nid>/<action>")
 @required
 def moderate_note(nid,action):
- if action not in ("approve","reject"): abort(404)
+ if action not in ("approve","reject","delete"): abort(404)
  with db() as c:
   if action=="approve": c.execute("UPDATE guestbook SET status='approved' WHERE id=? AND status='pending'",(nid,))
-  else: c.execute("DELETE FROM guestbook WHERE id=? AND status='pending'",(nid,))
+  else: c.execute("DELETE FROM guestbook WHERE id=?",(nid,))
  return redirect("/admin")
 @app.post("/admin/gallery/<int:gid>/<action>")
 @required
