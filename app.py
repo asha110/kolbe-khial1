@@ -86,7 +86,7 @@ def upload():
  storage_url=None; storage_path=None; blob=raw
  if sb_configured():
   try: storage_url,storage_path=sb_upload(poem,mime,spec[1],raw); blob=b""
-  except Exception as e: return jsonify(error="آپلود روی فضای ذخیره‌سازی ابری ناموفق بود؛ بعداً دوباره تلاش کنید."),502
+  except Exception as e: print("SUPABASE_UPLOAD_FAILED recitation:",repr(e),flush=True)
  with db() as c: rid=c.execute("INSERT INTO recitations(poem_id,name,mime,filename,audio,consent,storage_url,storage_path) VALUES(?,?,?,?,?,1,?,?)",(poem,name,mime,filename,blob,storage_url,storage_path)).lastrowid
  return jsonify(message="صدا برای بررسی مدیر ثبت شد.",id=rid),201
 def audio_response(row,private):
@@ -159,7 +159,7 @@ def gallery_add():
  storage_url=None; storage_path=None; blob=raw
  if sb_configured():
   try: storage_url,storage_path=sb_upload("gallery",mime,spec[0],raw); blob=b""
-  except Exception: return jsonify(error="آپلود تصویر ناموفق بود؛ بعداً دوباره تلاش کنید."),502
+  except Exception as e: print("SUPABASE_UPLOAD_FAILED gallery:",repr(e),flush=True)
  with db() as c: gid=c.execute("INSERT INTO gallery(name,title,description,mime,filename,image,storage_url,storage_path) VALUES(?,?,?,?,?,?,?,?)",(name,title,desc,mime,filename,blob,storage_url,storage_path)).lastrowid
  return jsonify(message="تصویر شما برای بررسی مدیر ثبت شد.",id=gid),201
 @app.get("/gallery-image/<int:gid>")
