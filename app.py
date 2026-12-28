@@ -90,10 +90,13 @@ def upload():
  if not spec: return jsonify(error="قالب یا امضای فایل پشتیبانی نمی‌شود."),415
  filename=secure_filename(f.filename or "")[:120] or "recitation."+spec[1]
  storage_url=None; storage_path=None; blob=raw
+ print(f"RECITATION_UPLOAD poem={poem} bytes={len(raw)} mime={mime} sb={sb_configured()}",flush=True)
  if sb_configured():
   try: storage_url,storage_path=sb_upload(poem,mime,spec[1],raw); blob=b""
+
   except Exception as e: print("SUPABASE_UPLOAD_FAILED recitation:",repr(e),flush=True)
  with db() as c: rid=c.execute("INSERT INTO recitations(poem_id,name,mime,filename,audio,consent,storage_url,storage_path) VALUES(?,?,?,?,?,1,?,?)",(poem,name,mime,filename,blob,storage_url,storage_path)).lastrowid
+ print(f"RECITATION_SAVED id={rid} bytes={len(raw)} on_supabase={bool(storage_url)}",flush=True)
  return jsonify(message="صدا برای بررسی مدیر ثبت شد.",id=rid),201
 def audio_response(row,private):
  if row.keys() and "storage_url" in row.keys() and row["storage_url"]: return redirect(row["storage_url"])
