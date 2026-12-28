@@ -27,6 +27,50 @@ def sb_delete(public_url):
   req=urllib.request.Request(f"{SUPABASE_URL}/storage/v1/object/{SB_BUCKET}",data=body,method="DELETE",headers={"Authorization":f"Bearer {SUPABASE_KEY}","apikey":SUPABASE_KEY,"Content-Type":"application/json"})
   urllib.request.urlopen(req,timeout=15).read()
  except Exception: pass
+def sb_rest(method,path,params=None,body=None,prefer=None):
+ import json as _j
+ q=urllib.parse.urlencode(params or {})
+ url=f"{SUPABASE_URL}/rest/v1/{path}"+(f"?{q}" if q else "")
+ headers={"Authorization":f"Bearer {SUPABASE_KEY}","apikey":SUPABASE_KEY,"Content-Type":"application/json"}
+ if prefer: headers["Prefer"]=prefer
+ data=_j.dumps(body).encode() if body is not None else None
+ req=urllib.request.Request(url,data=data,method=method,headers=headers)
+ with urllib.request.urlopen(req,timeout=20) as r:
+  raw=r.read()
+  return _j.loads(raw) if raw else None
+def gb_list(status,order="id.desc"):
+ if sb_configured():
+  try:
+   rows=sb_rest("GET","guestbook",{"status":f"eq.{status}","order":order,"select":"id,name,text,created_at"}) or []
+   for r in rows:
+    v=r.get("created_at") or ""
+    if "T" in v: r["created_at"]=v.replace("T"," ")[:16]
+   return rows
+  except Exception as e: print("GB_SUPABASE_FAILED list:",repr(e),flush=True)
+ with db() as c: return [dict(x) for x in c.execute("SELECT id,name,text,created_at FROM guestbook WHERE status=? ORDER BY "+("id DESC" if order=="id.desc" else "id"),(status,)).fetchall()]
+def gb_add(name,text):
+ if sb_configured():
+  try:
+   rows=sb_rest("POST","guestbook",body={"name":name,"text":text,"status":"pending"},prefer="return=representation") or []
+   return rows[0]["id"] if rows else 0
+  except Exception as e: print("GB_SUPABASE_FAILED add:",repr(e),flush=True)
+ with db() as c: return c.execute("INSERT INTO guestbook(name,text) VALUES(?,?)",(name,text)).lastrowid
+def gb_delete(nid):
+ if sb_configured():
+  try: sb_rest("DELETE","guestbook",{"id":f"eq.{nid}"}); return 1
+  except Exception as e: print("GB_SUPABASE_FAILED delete:",repr(e),flush=True)
+ with db() as c: return c.execute("DELETE FROM guestbook WHERE id=?",(nid,)).rowcount
+def gb_delete_all():
+ if sb_configured():
+  try: sb_rest("DELETE","guestbook",{"id":"gte.0"}); return 1
+  except Exception as e: print("GB_SUPABASE_FAILED delete_all:",repr(e),flush=True)
+ with db() as c: return c.execute("DELETE FROM guestbook").rowcount
+def gb_approve(nid):
+ if sb_configured():
+  try: sb_rest("PATCH","guestbook",{"id":f"eq.{nid}","status":"eq.pending"},{"status":"approved"}); return
+  except Exception as e: print("GB_SUPABASE_FAILED approve:",repr(e),flush=True)
+ with db() as c: c.execute("UPDATE guestbook SET status='approved' WHERE id=? AND status='pending'",(nid,))
+
 ALLOWED={"audio/mpeg":(b"ID3","mp3"),"audio/webm":(b"\x1aE\xdf\xa3","webm"),"audio/ogg":(b"OggS","ogg"),"audio/mp4":(b"ftyp","m4a"),"audio/x-m4a":(b"ftyp","m4a"),"audio/wav":(b"RIFF","wav"),"audio/x-wav":(b"RIFF","wav"),"audio/wave":(b"RIFF","wav")}
 def db():
  c=sqlite3.connect(DB); c.row_factory=sqlite3.Row; return c
@@ -123,8 +167,7 @@ def approved_audio(rid):
  return audio_response(row,False)
 @app.get("/api/guestbook")
 def guestbook_list():
- with db() as c: rows=c.execute("SELECT id,name,text,created_at FROM guestbook WHERE status='approved' ORDER BY id DESC").fetchall()
- return jsonify(items=[dict(x) for x in rows])
+ return jsonify(items=gb_list("approved"))
 def _norm_pin(v):
  v=(v or "").strip()
  fa="۰۱۲۳۴۵۶۷۸۹"; ar="٠١٢٣٤٥٦٧٨٩"
@@ -138,18 +181,16 @@ def _guestbook_pin_ok():
 @app.delete("/api/guestbook/<int:nid>")
 def guestbook_delete(nid):
  if not _guestbook_pin_ok(): return jsonify(error="رمز مدیریت درست نیست."),403
- with db() as c: cur=c.execute("DELETE FROM guestbook WHERE id=?",(nid,))
- return jsonify(ok=True,deleted=cur.rowcount)
+ return jsonify(ok=True,deleted=gb_delete(nid))
 @app.post("/api/guestbook/delete-all")
 def guestbook_delete_all():
  if not _guestbook_pin_ok(): return jsonify(error="رمز مدیریت درست نیست."),403
- with db() as c: cur=c.execute("DELETE FROM guestbook")
- return jsonify(ok=True,deleted=cur.rowcount)
+ return jsonify(ok=True,deleted=gb_delete_all())
 @app.post("/api/guestbook")
 def guestbook_add():
  name=(request.form.get("name") or "").strip(); text=(request.form.get("text") or "").strip()
  if not name or len(name)>60 or not text or len(text)>500: return jsonify(error="نام و متن یادگاری لازم است."),400
- with db() as c: gid=c.execute("INSERT INTO guestbook(name,text) VALUES(?,?)",(name,text)).lastrowid
+ gid=gb_add(name,text)
  return jsonify(message="یادگاری شما برای بررسی مدیر ثبت شد.",id=gid),201
 IMG_ALLOWED={"image/jpeg":("jpg",b"\xff\xd8"),"image/png":("png",b"\x89PNG"),"image/webp":("webp",b"RIFF"),"image/gif":("gif",b"GIF8")}
 @app.get("/api/gallery")
@@ -193,17 +234,16 @@ def logout():session.clear();return redirect("/admin/login")
 def admin():
  with db() as c:
   rows=c.execute("SELECT id,poem_id,name,mime,filename,created_at,storage_url FROM recitations WHERE status='pending'").fetchall()
-  notes=c.execute("SELECT id,name,text,created_at FROM guestbook WHERE status='pending' ORDER BY id").fetchall()
-  approved_notes=c.execute("SELECT id,name,text,created_at FROM guestbook WHERE status='approved' ORDER BY id DESC").fetchall()
+  notes=gb_list("pending","id.asc")
+  approved_notes=gb_list("approved")
   pics=c.execute("SELECT id,name,title,description,mime,filename,created_at,storage_url FROM gallery WHERE status='pending' ORDER BY id").fetchall()
  return render_template("admin.html",rows=rows,notes=notes,approved_notes=approved_notes,pics=pics,csrf=csrf())
 @app.post("/admin/guestbook/<int:nid>/<action>")
 @required
 def moderate_note(nid,action):
  if action not in ("approve","reject","delete"): abort(404)
- with db() as c:
-  if action=="approve": c.execute("UPDATE guestbook SET status='approved' WHERE id=? AND status='pending'",(nid,))
-  else: c.execute("DELETE FROM guestbook WHERE id=?",(nid,))
+ if action=="approve": gb_approve(nid)
+ else: gb_delete(nid)
  return redirect("/admin")
 @app.post("/admin/gallery/<int:gid>/<action>")
 @required
