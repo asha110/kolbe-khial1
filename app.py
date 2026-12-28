@@ -79,9 +79,15 @@ def upload():
  f=request.files.get("audio"); poem=request.form.get("poem",""); name=request.form.get("name","").strip()
  if not f or not poem or len(poem)>100 or not all(x.isalnum() or x in "-_" for x in poem): return jsonify(error="شناسه شعر یا فایل معتبر نیست."),400
  if not name or len(name)>80 or request.form.get("consent")!="yes": return jsonify(error="نام و رضایت صریح برای انتشار پس از بررسی لازم است."),400
- raw=f.read(10*1024*1024+1); mime=(f.mimetype or "").lower(); spec=ALLOWED.get(mime)
+ raw=f.read(10*1024*1024+1); mime=(f.mimetype or "").lower()
+ if raw.startswith(b"ID3") or raw[:2] in (b"\xff\xfb",b"\xff\xf3",b"\xff\xf2"): mime,spec="audio/mpeg",ALLOWED["audio/mpeg"]
+ elif raw.startswith(b"\x1aE\xdf\xa3"): mime,spec="audio/webm",ALLOWED["audio/webm"]
+ elif raw.startswith(b"OggS"): mime,spec="audio/ogg",ALLOWED["audio/ogg"]
+ elif len(raw)>8 and raw[4:8]==b"ftyp": mime,spec="audio/mp4",ALLOWED["audio/mp4"]
+ elif raw.startswith(b"RIFF"): mime,spec="audio/wav",ALLOWED["audio/wav"]
+ else: spec=ALLOWED.get(mime)
  if not raw or len(raw)>10*1024*1024: return jsonify(error="حجم فایل باید حداکثر ۱۰ مگابایت باشد."),413
- if not spec or spec[0] in ("mp3","webm","ogg","wav") and not raw.startswith(spec[0] and spec[0].encode() if False else spec[1]) or spec[0]=="m4a" and b"ftyp" not in raw[:64]: return jsonify(error="قالب یا امضای فایل پشتیبانی نمی‌شود."),415
+ if not spec: return jsonify(error="قالب یا امضای فایل پشتیبانی نمی‌شود."),415
  filename=secure_filename(f.filename or "")[:120] or "recitation."+spec[1]
  storage_url=None; storage_path=None; blob=raw
  if sb_configured():
