@@ -88,7 +88,7 @@
         fd.append('audio', file);
         fd.append('csrf', csrf);
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 90000);
+        const timer = setTimeout(() => ctrl.abort(), 180000);
         let r;
         try { r = await fetch(root + '/api/recitations', { method: 'POST', body: fd, signal: ctrl.signal }); }
         finally { clearTimeout(timer); }
@@ -103,7 +103,7 @@
         }
       } catch (err) {
         status.textContent = (err && err.name === 'AbortError')
-          ? 'سرور پاسخ نداد (۹۰ ثانیه). یک بار دیگر تلاش کنید.'
+          ? 'سرور پاسخ نداد (۳ دقیقه). یک بار دیگر تلاش کنید؛ اگر باز هم خطا داد، از بخش دفتر مهمان یک متن کوتاه بفرستید تا بفهمیم مشکل از فایل است یا از کل ارسال.'
           : 'ارسال انجام نشد؛ اتصال اینترنت را بررسی کنید.';
       } finally {
         submitBtn.disabled = false;
